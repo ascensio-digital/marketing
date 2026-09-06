@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { parseBuiltEmail, buildDesign } from './seed-design.mjs';
 import { buildBlocks } from './build-blocks.mjs';
 import { writeComposition } from './compose.mjs';
+import { listApprovedAssets, imagesInDesign, swapImage } from './assets.mjs';
 import { loadEnv } from './env.mjs';
 
 const PORT = Number(process.env.PORT || 4300);
@@ -88,6 +89,34 @@ createServer(async (req, res) => {
       if (!r.ok) return json(res, 502, { error: `export ${r.status}` });
       const html = (await r.json()).data.html;
       return json(res, 200, writeComposition({ file, html, design }));
+    } catch (e) { return json(res, 500, { error: e.message }); }
+  }
+
+  if (url.pathname === '/api/assets') {
+    try { return json(res, 200, { assets: await listApprovedAssets() }); }
+    catch (e) { return json(res, 502, { error: e.message }); }
+  }
+
+  if (url.pathname === '/api/images' && req.method === 'POST') {
+    let raw = ''; for await (const chunk of req) raw += chunk;
+    try {
+      const { design } = JSON.parse(raw);
+      return json(res, 200, { images: imagesInDesign(design) });
+    } catch (e) { return json(res, 500, { error: e.message }); }
+  }
+
+  if (url.pathname === '/api/swap-image' && req.method === 'POST') {
+    let raw = ''; for await (const chunk of req) raw += chunk;
+    try {
+      const { design, contentId, from, to } = JSON.parse(raw);
+      // Only an approved asset may be swapped in. The editor has no upload path and Unlayer
+      // storage is deliberately unconfigured, so this is the single point images enter.
+      const approved = await listApprovedAssets();
+      const target = approved.find(a => a.url === to);
+      if (!target) return json(res, 400, { error: 'destination is not an approved asset' });
+      const changed = swapImage(design, { contentId, from, to });
+      if (!changed) return json(res, 400, { error: 'image was not found in that block' });
+      return json(res, 200, { design, changed, asset: target });
     } catch (e) { return json(res, 500, { error: e.message }); }
   }
 

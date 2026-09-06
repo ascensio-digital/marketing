@@ -17,6 +17,15 @@
   #status { margin-left:auto; font-variant-numeric:tabular-nums; opacity:.8; }
   #status.over { color:#B3261E; font-weight:700; opacity:1; }
   #editor { flex:1; min-height:0; }
+  #panel { display:none; position:absolute; right:16px; top:52px; width:420px; max-height:70vh;
+           overflow:auto; background:#fff; border:1px solid var(--rule); border-radius:10px;
+           box-shadow:0 8px 28px rgba(21,20,17,.18); padding:14px; z-index:20; }
+  #panel h2 { font-size:13px; margin:0 0 10px; }
+  #panel .img { border-top:1px solid var(--rule); padding:10px 0; }
+  #panel .cur { font:11px/1.4 ui-monospace,Menlo,monospace; opacity:.75; word-break:break-all; }
+  #panel select { width:100%; margin-top:6px; }
+  #panel .heavy { color:#B3261E; }
+  #panel .close { float:right; cursor:pointer; opacity:.6; }
 </style>
 </head>
 <body>
@@ -25,10 +34,12 @@
   <select id="file"></select>
   <button id="reload">Reload</button>
   <button id="export">Export &amp; check size</button>
+  <button id="images">Swap image…</button>
   <button id="compose" class="primary">Save composition</button>
   <span id="status">loading…</span>
 </header>
 <div id="editor"></div>
+<div id="panel"><span class="close" id="panelClose">✕</span><h2>Swap an image</h2><div id="panelBody"></div></div>
 
 <script src="https://editor.unlayer.com/embed.js"></script>
 <script>
@@ -79,6 +90,50 @@ document.getElementById('export').onclick = () => {
     if (error) return say('export failed: ' + error, true);
     const kb = (bytes / 1024).toFixed(1), max = (limit / 1024).toFixed(0);
     say(`${kb} KB of ${max} KB Shopify limit`, bytes >= limit);
+  });
+};
+
+const panel = document.getElementById('panel');
+document.getElementById('panelClose').onclick = () => { panel.style.display = 'none'; };
+
+document.getElementById('images').onclick = () => {
+  say('reading images…');
+  unlayer.saveDesign(async design => {
+    const [{ images }, { assets }] = await Promise.all([
+      fetch('/api/images', { method:'POST', headers:{'Content-Type':'application/json'},
+                             body: JSON.stringify({ design }) }).then(r => r.json()),
+      fetch('/api/assets').then(r => r.json()),
+    ]);
+    const body = document.getElementById('panelBody');
+    if (!images.length) { body.innerHTML = '<p>No images in this email.</p>'; panel.style.display='block'; return say('no images'); }
+
+    // Heavy assets stay selectable but are labelled: BUILD-LEDGER puts email images at <=200 KB,
+    // and four launch-day PNGs are 0.65-2.2 MB.
+    const options = assets.map(a =>
+      `<option value="${a.url}">${a.category}/${a.slug} — ${a.kb} KB${a.emailSafe ? '' : '  ⚠ too heavy for email'}</option>`).join('');
+
+    body.innerHTML = images.map((img, i) => `
+      <div class="img">
+        <div class="cur">${img.src.split('/approved/').pop() || img.src}</div>
+        <select data-i="${i}"><option value="">— replace with an approved asset —</option>${options}</select>
+      </div>`).join('');
+
+    body.querySelectorAll('select').forEach(sel => {
+      sel.onchange = async () => {
+        const img = images[Number(sel.dataset.i)];
+        if (!sel.value) return;
+        const r = await fetch('/api/swap-image', {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ design, contentId: img.contentId, from: img.src, to: sel.value }),
+        }).then(r => r.json());
+        if (r.error) return say('swap failed: ' + r.error, true);
+        unlayer.loadDesign(r.design);
+        panel.style.display = 'none';
+        say(`swapped to ${r.asset.category}/${r.asset.slug} (${r.asset.kb} KB)`, !r.asset.emailSafe);
+      };
+    });
+    panel.style.display = 'block';
+    say(`${images.length} image(s) — pick a replacement`);
   });
 };
 
