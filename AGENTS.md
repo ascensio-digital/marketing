@@ -142,7 +142,7 @@ stats. `Email Reference File/` is an export *of* Notion, which is why Notion win
 
 **Always resolve the brand authority at use time — never trust a palette hardcoded in a doc.**
 The canonical brand design system lives in `ascensio-digital-solutions/brand-design-system`
-(`/Users/vincent/06_code/brand-design-system`): DTCG tokens (`tokens/*.tokens.json`), generated
+(`/Users/vincent/06_projects/repo_brand-design-system`): DTCG tokens (`tokens/*.tokens.json`), generated
 email palette (`generated/email/palette.json`), and channel contract (`platforms/email.md`).
 
 ## 5. No wallpaper behind an email
