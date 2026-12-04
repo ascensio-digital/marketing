@@ -1,1 +1,1 @@
-Read [AGENTS.md](../AGENTS.md) for all project context, rules, and gotchas. It is the single source of truth for this project.
+Read `../AGENTS.md` before acting; it contains the shared project instructions, startup refresh contract, task authority, worktree rule, and applicable release boundaries. Follow that file instead of maintaining a second full copy here. Read the applicable `PROJECT.md` for current state.

@@ -1,44 +1,49 @@
+<!-- PROJECT-SKILLS:BEGIN -->
+## Skills available to this project
+
+Use skills from the current catalog when relevant; read the selected SKILL.md and its dependencies first.
+- `Current Notion catalog`: `.project-context/CATALOG.md`
+<!-- PROJECT-SKILLS:END -->
+
 # Marketing OS — Agent Instructions
 
 > Durable context and hard rules for this project. Read this first, then `PROJECT.md` for
 > current status. If something will still be true next month it belongs here; "what happened
 > this session / what's next" belongs in `PROJECT.md`.
 
-Repository: `https://github.com/ascensio-digital-solutions/marketing` (migrated from `vincent-laroche/marketing-os`). The local worktree path may vary; resolve it with `git rev-parse --show-toplevel`. Follows the standard project convention — `AGENTS.md` (rules) + `CLAUDE.md` (`@AGENTS.md` pointer) + `PROJECT.md` (living status log).
+Repository: `https://github.com/ascensio-digital-solutions/marketing` (migrated from `vincent-laroche/marketing-os`). The local worktree path may vary; resolve it with `git rev-parse --show-toplevel`. Follows the standard project convention — `AGENTS.md` (rules) + `CLAUDE.md` and `GEMINI.md` (runtime entry points referring to AGENTS.md) + `PROJECT.md` (living status log).
 Update `PROJECT.md` at the end of every session; only touch this file when a durable rule changes.
 
-## 1. `Email Reference File/` is the source of truth
+## 1. Legacy Email Reference File and current implementation ownership
 
-**Hard rule, set 2026-08-18 by Vincent.** `Email Reference File/` is the absolute source of
-truth for email marketing campaigns, journeys, email structure and composition, copy, and
-which modules appear in each email. It is a Notion export of the email system.
+`Email Reference File/` preserves the approved Notion export used by this repository's legacy generators. Current email implementation and assets are owned by `ascensio-digital/email` (`~/06_projects/repo_email`), following its AGENTS.md and current approved source records. The dated rules here constrain maintenance of this repository's legacy output; they do not supersede that current implementation, Airtable task ownership, or current brand rules.
 
 - Never author, "improve", or invent campaign structure or copy that contradicts it.
 - Copy is used **verbatim** from `emails_modules_hubspot versionr/*.md`.
 - Module composition comes from `modules_master …_all.csv` and the per-module pages.
 - If it looks stale, ask Vincent to re-export from Notion — do not patch around it.
-- Anything anywhere else in this repo that disagrees with it is obsolete by definition.
+- When maintaining these legacy generators, resolve a mismatch against the approved source record before rebuilding. Current cross-project instructions and the current email implementation keep their own authority.
 
 **Amendment — module order, approved 2026-09-05 by Vincent (#138).** `Module Stack` in
 `modules_master …_all.csv` is **descriptive, not generative**. Composition may originate in the
 Unlayer block editor rather than the CSV, and the export writes the resulting module order back
 so the CSV stays accurate rather than silently stale.
 
-Everything else in this section is unchanged and still binds. Copy still comes **verbatim** from
+Within this legacy generator scope, the source-integrity rules below remain applicable. Copy still comes **verbatim** from
 the decks, and composition still draws only on the approved Atelier Zero module library — an
 editor may reorder and swap approved modules, never invent copy or a module. A missing copy
 block remains a re-export question, never something to write locally (#139).
 
 **Amendment — brand tokens own email colour, approved 2026-11-22 by Vincent (Decision 8A, #157).**
 This amends the 2026-08-19 rule that took email colour from `Email Reference File/`. The brand
-design system (`ascensio-digital-solutions/brand-design-system`) now owns email colour through
+design system (`ascensio-digital/brand-design-system`) now owns email colour through
 `generated/email/palette.json` and `platforms/email.md` (replacing the retired `specs/PLATFORM_EMAIL.md`
 and `specs/ATELIER_ZERO_RULEBOOK_V1.md`). Legacy corals `#EA6452` and `#ED6F5C` become Brand Coral
 `#FF5757` (with Coral Deep `#E94145` for 24px+ editorial pivot text on light cards); legacy warm
 neutrals map to canonical Atelier Zero tokens: Bone `#F7F1DE` (card), Paper `#EFE7D2` (inset),
 Ink `#15140F` (headings & body), Ink Mute `#5A5448` (captions & metadata), and `#D3CEBD` / `#CCC5B3`
-(flattened Ink 16% hairline on Bone / Paper). `Email Reference File/` remains the verbatim authority
-for campaign structure, copy, and module composition.
+(flattened Ink 16% hairline on Bone / Paper). `Email Reference File/` remains the preserved verbatim input
+for this repository's legacy campaign generators; current email work resolves its source through `repo_email`.
 
 **Exception — the page background is transparent, decided 2026-08-19 by Vincent (unchanged).** The
 brand email palette above applies to *cards and insets only*. `<body>` and the outer wrapper
@@ -80,7 +85,9 @@ create or restore MailerLite campaigns for this programme. If Vincent explicitly
 MailerLite campaign scope later, every draft must use the safeguard group
 `⛔ DO NOT SEND — Lifecycle Drafts (parked)` (id `196158361233786451`).
 
-## 3. Platform roles (current)
+## 3. Recorded platform roles for this implementation
+
+Verify current provider access and deployed state before operational work. Dates below remain historical observations; they are not revalidated by publishing this instruction file.
 
 **Shopify Messaging + Shopify Flow — the sole marketing campaign and lifecycle platform.**
 Decided 2026-08-19 by Vincent. The 53 emails in `Email Reference File/` (J1–J5, W, N)
@@ -141,8 +148,8 @@ stats. `Email Reference File/` is an export *of* Notion, which is why Notion win
 ## 4. Brand
 
 **Always resolve the brand authority at use time — never trust a palette hardcoded in a doc.**
-The canonical brand design system lives in `ascensio-digital-solutions/brand-design-system`
-(`/Users/vincent/06_code/brand-design-system`): DTCG tokens (`tokens/*.tokens.json`), generated
+The canonical brand design system lives in `ascensio-digital/brand-design-system`
+(`/Users/vincent/06_projects/repo_brand-design-system`): DTCG tokens (`tokens/*.tokens.json`), generated
 email palette (`generated/email/palette.json`), and channel contract (`platforms/email.md`).
 
 ## 5. No wallpaper behind an email
@@ -211,44 +218,21 @@ The repository now contains the shared Marketing OS control plane and a Social M
 - `trash` over `rm`.
 - Read before editing; minimal diffs; flag breaking changes before making them.
 
-## 8. GitHub is the operating system — nothing is tracked in prose
+## 8. Airtable task ownership; GitHub implementation evidence
 
-**Hard rule, set 2026-08-24 by Vincent.** The Campaign OS is live in the public
-`vincent-laroche/marketing-os` repository and Email GitHub Project #4. Social Media OS now uses
-separate GitHub Project #5. Issues and pull requests are **canonical**, because external
-connectors read them; Projects #4 and #5 mirror their respective domain records.
+Current project work is owned by Airtable under CORE.md: Founder Tasks for Vincent and Commander Work Queue for agents, linked to the appropriate project or domain record. Record findings, blockers, decisions, results, and next actions on that work item. GitHub issues, PRs, and the historical Email/Social project boards carry implementation and release evidence; they are not a second task queue.
 
-**A finding that is not in an Issue or a pull request does not exist.** This is the whole
-rule, and it binds every agent and every session:
-
-- Never end a turn with "I found X" / "someone should do Y next" / "flagging Z for later"
-  as prose. Open an Issue, or comment on the canonical Issue, or put it in the pull request
-  that carries the change. Then cite the number.
-- Every claim in a session report must carry its `#number`. A finding without one is
-  incomplete work, not a finding.
-- Discovered a defect while doing something else? File it before you report it. Out of scope
-  is a reason to open an Issue, never a reason to leave it in chat.
-- Work on an Email or Campaign belongs on that canonical Issue — use its `## Blockers`,
-  `## Evidence`, `## Decisions`, `## Results` and `## Learnings` sections. The synchronizers
-  preserve human-maintained sections; generated sections are rewritten, so never hand-edit
-  those.
-- A new surface with no Issue (as the native Shopify notification templates were) gets a Task
-  Issue before work starts, not after.
-
-`PROJECT.md` remains the chronological session log and it is **not a backlog**. Every open
-item it lists must name the Issue that owns it. If an item has no Issue, the fix is to open
-one, not to write a better paragraph. Anything tracked only in `PROJECT.md`, `README.md`, a
-plan document, or a chat message is by definition untracked.
+Preserve existing compiled campaign/email issue identities and generator invariants below. When an implementation issue is required by existing tooling, link it to the Airtable owner and preserve generated sections. Do not auto-create duplicate GitHub work merely because a finding was mentioned in chat. `PROJECT.md` remains project status and session evidence, not the authoritative backlog.
 
 **Issue and Project mechanics.** Two kinds of Issue exist, and they must not be confused:
 
-- **Compiled Issues** — the 69 canonical records (7 Campaigns, 53 Emails, 8 Tasks, 1 Bug) built by
+- **Compiled Issues** — the 69 implementation records (7 Campaigns, 53 Emails, 8 Tasks, 1 Bug) built by
   `tools/github_campaign_os/` from the Email Reference File and the build ledger. Each carries a
   hidden `<!-- campaign-os-key: … -->`. Never hand-create one and never hand-edit its generated
   snapshot or authority blocks; the synchronizers rewrite those and preserve everything else.
 - **Filed Issues** — new Tasks, Bugs, and Experiments discovered while working. File these through
   `.github/ISSUE_TEMPLATE/`. They must **not** carry a `campaign-os-key`, because that marker is
-  what makes `verify_issues` count an Issue as canonical; adding one to a hand-written Issue breaks
+  what makes `verify_issues` count an Issue in the compiled inventory; adding one to a hand-written Issue breaks
   the 69-record invariant.
 
 Regenerate the manifest with `python3 -m tools.github_campaign_os.build_manifest --write` and never
@@ -287,3 +271,9 @@ remain separate external changes and require their own current approval.
 - A public URL becomes canonical only through `email-previews/publication-ledger.json` after its
   ledger-only pull request merges. `tools/github_campaign_os/` derives the Issue snapshot and
   Project `Preview URL` from that committed ledger; do not hand-edit either surface.
+
+## Shared startup and coordination contract — 2026-12-03
+
+Read `~/03_agents/config/core/CORE.md` and `~/06_projects/AGENTS.md` for current cross-project rules, then this file and the applicable `PROJECT.md`. At each new session or worktree, run `python3 ~/03_agents/scripts/project_startup.py refresh --cwd <current-project>` unless the session hook already supplied a successful report for this checkout. Read the resulting relevant skills before work; preserve local files and report any conflict or unavailable source.
+
+New Git worktrees belong in `<main-repository>/.worktrees/<task>`. Inspect existing worktrees and preserve active, dirty, or unpushed work. Airtable owns work items under CORE.md: Founder Tasks for Vincent and Commander Work Queue for agents, linked to the project; GitHub/Linear carry implementation and CI evidence when required. Notion owns authored operating instructions and skills. Product source, release rules, account isolation, and scoped permissions below retain their stated scope.

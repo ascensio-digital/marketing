@@ -3,11 +3,18 @@
 > Living status log. Full context/rules live in `AGENTS.md` (the project bible) — don't duplicate them
 > here. Update this file at the end of every session: what changed, what's next, who touched it.
 >
-> **This file is a log, not a backlog** (`AGENTS.md` §8). GitHub Issues and pull requests are
-> canonical. Every open item below must name its Issue; a finding recorded only here, in a plan
-> document, or in a chat message is untracked. Open an Issue, then cite the number.
+> **This file is a log, not a backlog** (`AGENTS.md` §8). Airtable owns current work items under
+> CORE.md; GitHub issues and pull requests carry implementation and release evidence. Link new
+> findings and next actions to the existing Airtable owner, preserving compiled issue identities.
 
-**Last updated:** 2026-11-22 (Atelier Zero Phase 5C email colour authority amendment & palette rollout, #157; no Shopify, audience, campaign, Flow, send, schedule, activation, or social platform publication change)
+**Last updated:** 2026-12-04 by ChatGPT (documentation maintenance; previous campaign and publication observations retain their recorded dates)
+
+## 2026-12-04 — Canonical agent context and task ownership
+
+- Owner: [repository maintenance task](https://airtable.com/appzmLdyGPvaYFhm6/tblfd3Ho1nd6JK69E/recCCvetybRtsCFZg).
+- Applied the four reviewed Notion instruction exports (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`) and aligned this log with CORE.md Airtable task ownership. The entry files share AGENTS.md; startup fetches current instructions and the eligible skill catalog, and new worktrees live inside the repository.
+- Preserved legacy campaign/source invariants, consent rules and manual publication gates. Current email implementation belongs to `ascensio-digital/email`; existing generators here retain their documented source-integrity boundaries.
+- Verified fresh Notion context, exact approved instruction hashes and the complete documentation scope. Final commit/PR/check receipts belong to the linked task. This change does not activate a campaign, send email or publish a preview.
 
 ## 2026-11-22 — Atelier Zero email colour authority & brand palette (#157)
 
