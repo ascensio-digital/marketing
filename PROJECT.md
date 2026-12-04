@@ -9,6 +9,13 @@
 
 **Last updated:** 2026-12-04 by ChatGPT (documentation maintenance; previous campaign and publication observations retain their recorded dates)
 
+## 2026-12-04 — Semantic instruction reconciliation
+
+- Owner: [repository maintenance task](https://airtable.com/appzmLdyGPvaYFhm6/tblfd3Ho1nd6JK69E/recCCvetybRtsCFZg).
+- Applied the reviewed Notion AGENTS corrections: current repository identity; Ink-on-light / Coral-on-Ink heading pivots distinct from the large-numeral role; named-secret loading; and the precise scope of Vincent's standing authorization for tagged customer reviews. Removed a duplicate section number without changing the underlying conventions.
+- Current Email implementation and Brand token ownership remain separate from the preserved legacy generators. Source integrity, transparent email backgrounds, consent, transactional-recipient allowlisting, manual preview publication, and marketing-send boundaries are unchanged.
+- Verified fresh canonical source/hash, a two-file task-only diff, whitespace and workflow trigger scope. Final commit/PR/check receipts belong to the linked task. This review does not build or activate a campaign, send email, publish a preview, or certify current provider state.
+
 ## 2026-12-04 — Canonical agent context and task ownership
 
 - Owner: [repository maintenance task](https://airtable.com/appzmLdyGPvaYFhm6/tblfd3Ho1nd6JK69E/recCCvetybRtsCFZg).

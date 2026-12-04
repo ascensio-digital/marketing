@@ -11,7 +11,7 @@ Use skills from the current catalog when relevant; read the selected SKILL.md an
 > current status. If something will still be true next month it belongs here; "what happened
 > this session / what's next" belongs in `PROJECT.md`.
 
-Repository: `https://github.com/ascensio-digital-solutions/marketing` (migrated from `vincent-laroche/marketing-os`). The local worktree path may vary; resolve it with `git rev-parse --show-toplevel`. Follows the standard project convention — `AGENTS.md` (rules) + `CLAUDE.md` and `GEMINI.md` (runtime entry points referring to AGENTS.md) + `PROJECT.md` (living status log).
+Repository: `https://github.com/ascensio-digital/marketing` (migrated from `vincent-laroche/marketing-os`). The local worktree path may vary; resolve it with `git rev-parse --show-toplevel`. Follows the standard project convention — `AGENTS.md` (rules) + `CLAUDE.md` and `GEMINI.md` (runtime entry points referring to AGENTS.md) + `PROJECT.md` (living status log).
 Update `PROJECT.md` at the end of every session; only touch this file when a durable rule changes.
 
 ## 1. Legacy Email Reference File and current implementation ownership
@@ -39,7 +39,7 @@ This amends the 2026-08-19 rule that took email colour from `Email Reference Fil
 design system (`ascensio-digital/brand-design-system`) now owns email colour through
 `generated/email/palette.json` and `platforms/email.md` (replacing the retired `specs/PLATFORM_EMAIL.md`
 and `specs/ATELIER_ZERO_RULEBOOK_V1.md`). Legacy corals `#EA6452` and `#ED6F5C` become Brand Coral
-`#FF5757` (with Coral Deep `#E94145` for 24px+ editorial pivot text on light cards); legacy warm
+`#FF5757`. The later owner decision of 2026-11-22 sets heading pivots to Ink on light grounds and Brand Coral on Ink; resolve `text.pivot` from the current generated palette. Coral Deep remains a separate large-sequence-numeral role (`text.numeral`), not the heading-pivot color. Legacy warm
 neutrals map to canonical Atelier Zero tokens: Bone `#F7F1DE` (card), Paper `#EFE7D2` (inset),
 Ink `#15140F` (headings & body), Ink Mute `#5A5448` (captions & metadata), and `#D3CEBD` / `#CCC5B3`
 (flattened Ink 16% hairline on Bone / Paper). `Email Reference File/` remains the preserved verbatim input
@@ -174,14 +174,12 @@ That is the intended behaviour, not a bug to patch with a background.
 
 `exports/` holds HubSpot CRM exports (contacts, deals, orders, companies). It is
 **gitignored and must stay that way.** Never commit it, never paste its contents into a
-conversation, never publish it. Secrets come from `~/.env` via
-`set -a && source ~/.env && set +a` — never hardcode a token.
+conversation, never publish it. Read only the named credential needed for the authorized operation from the configured secret source; never print, copy, persist, or commit its value, and do not expose an entire environment file.
 
 ## 6b. Customer proof rights — settled, do not re-ask
 
 **Decided 2026-08-29 by Vincent.** Reviews in `proof-bank/` carrying
-`permission: published-review` **may be used in marketing email**. They are already
-published on the Hair Solutions storefront, so email is not a new disclosure.
+`permission: published-review` **may be used in marketing email**. This is Vincent’s recorded authorization for that tagged review set. It does not extend to unrelated sources or remove the claims and attribution checks below.
 
 This is standing policy, not a per-review judgement. Do not reopen it per email, per
 review, or per campaign, and do not ask Vincent to verify a review that already carries
@@ -211,7 +209,7 @@ The repository now contains the shared Marketing OS control plane and a Social M
 - Social platform operations remain disabled by default and require explicit approval, narrow scope, idempotency, external read-back, and Issue evidence.
 - The initial records under `social-media/campaigns/schema-fixture/` are non-production structural fixtures, not approved marketing content.
 
-## 8. Conventions
+## Working conventions
 
 - Python 3, stdlib-only (`urllib.request`, `csv`, `json`) — no dependency stack here.
 - Scripts are idempotent and support `--dry-run` where they touch a live account.
